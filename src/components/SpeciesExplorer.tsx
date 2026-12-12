@@ -42,6 +42,23 @@ export type Filters = {
   sort: "name" | "sci" | "new";
 };
 
+const COMMON_TAGS: TagId[] = ["native", "endemic", "threatened", "coastal", "wetland", "invasive"];
+const FLORA_TAGS: TagId[] = [
+  "medicinal",
+  "edible",
+  "ornamental",
+  "fragrant",
+  "timber",
+  "mangrove",
+  "street-tree",
+  "wildlife",
+  "full-sun",
+  "partial-shade",
+  "moderate-water",
+  "water-loving",
+  "drought-tolerant",
+];
+
 /** Lowercase + strip Vietnamese diacritics so "sao la" matches "Sao la" and "Sâm" matches "sam". */
 const norm = (s: string) =>
   s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
@@ -139,22 +156,25 @@ export function SpeciesExplorer({
           className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm outline-none focus:border-forest-500 focus:ring-2 focus:ring-forest-100"
         />
 
-        <div className="grid grid-cols-3 overflow-hidden rounded-lg border border-forest-200 text-sm font-medium">
-          {(["", "flora", "fauna"] as const).map((k) => (
-            <button
-              key={k || "all"}
-              onClick={() => set("kingdom", k)}
-              className={`py-2 ${f.kingdom === k ? "bg-forest-600 text-white" : "text-forest-800 hover:bg-forest-50"}`}
-            >
-              {k ? d.kingdom[k] : d.kingdom.all}
-            </button>
-          ))}
+        <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-forest-200 text-sm font-medium">
+          {(["flora", "fauna"] as const).map((k) => {
+            const active = f.kingdom === k;
+            return (
+              <button
+                key={k}
+                onClick={() => set("kingdom", active ? "" : k)}
+                className={`py-2 transition ${active ? "bg-forest-600 text-white" : "text-forest-800 hover:bg-forest-50"}`}
+              >
+                {d.kingdom[k]}
+              </button>
+            );
+          })}
         </div>
 
         <div>
           <p className="mb-2 text-xs font-bold uppercase tracking-wider text-stone-500">{d.list.tags}</p>
           <div className="flex flex-wrap gap-1.5">
-            {(Object.keys(TAGS) as TagId[]).map((id) => {
+            {COMMON_TAGS.map((id) => {
               const on = f.tags.includes(id);
               return (
                 <button
@@ -172,6 +192,32 @@ export function SpeciesExplorer({
             })}
           </div>
         </div>
+
+        {f.kingdom !== "fauna" ? (
+          <div>
+            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-stone-500">
+              {lang === "vi" ? "Đặc tính thực vật" : "Plant traits"}
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {FLORA_TAGS.map((id) => {
+                const on = f.tags.includes(id);
+                return (
+                  <button
+                    key={id}
+                    onClick={() => toggleTag(id)}
+                    aria-pressed={on}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 transition ${
+                      on ? "bg-forest-600 text-white ring-forest-600" : "bg-white text-stone-700 ring-stone-300 hover:ring-forest-400"
+                    }`}
+                  >
+                    <TraitIcon id={id} className={`h-4 w-4 shrink-0 ${on ? "!text-white" : ""}`} />
+                    {t(TAGS[id], lang)}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ) : null}
 
         <label className="text-sm">
           <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-stone-500">{d.list.region}</span>
@@ -225,7 +271,8 @@ export function SpeciesExplorer({
           </select>
         </label>
 
-        <details open={hasTraitFilters} className="rounded-xl border border-stone-200 bg-stone-50/70 p-3">
+        {f.kingdom !== "fauna" ? (
+          <details open={hasTraitFilters} className="rounded-xl border border-stone-200 bg-stone-50/70 p-3">
           <summary className="cursor-pointer text-xs font-bold uppercase tracking-wider text-forest-800">
             {lang === "vi" ? "Phân loại trồng trọt & cảnh quan" : "Plant & landscape traits"}
           </summary>
@@ -258,7 +305,8 @@ export function SpeciesExplorer({
               </label>
             ))}
           </div>
-        </details>
+          </details>
+        ) : null}
 
         {hasFilters ? (
           <button
