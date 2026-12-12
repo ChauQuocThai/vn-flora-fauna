@@ -146,9 +146,9 @@ export function SpeciesExplorer({
   );
 
   return (
-    <div className="mt-6 grid gap-6 lg:grid-cols-[260px_1fr]">
+    <div className="mt-6 grid gap-6 lg:grid-cols-[280px_1fr]">
       {/* Sidebar filters */}
-      <aside className="flex flex-col gap-5 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-stone-200 lg:sticky lg:top-20 lg:self-start">
+      <aside className="flex flex-col gap-4 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-stone-200 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain">
         <input
           value={f.q}
           onChange={(e) => set("q", e.target.value)}
