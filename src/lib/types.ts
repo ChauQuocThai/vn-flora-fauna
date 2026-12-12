@@ -1,3 +1,5 @@
+import type { PlantTraits } from "./traits";
+
 export type Locale = "vi" | "en";
 
 /** Bilingual text */
@@ -55,6 +57,7 @@ export type Species = {
   emoji: string;
   hue: number;
   photo?: { url: string; author: string; license: string; page?: string };
+  traits?: PlantTraits;
   summary: L;
   identification: L;
   habitat: L;

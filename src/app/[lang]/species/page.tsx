@@ -44,6 +44,13 @@ async function Results({
     iucn: one(sp.iucn) as Filters["iucn"],
     family: one(sp.family),
     group: one(sp.group),
+    topo: one(sp.topo) as Filters["topo"],
+    form: one(sp.form) as Filters["form"],
+    sun: one(sp.sun) as Filters["sun"],
+    water: one(sp.water) as Filters["water"],
+    rate: one(sp.rate) as Filters["rate"],
+    hab: one(sp.hab) as Filters["hab"],
+    char: one(sp.char) as Filters["char"],
     sort: (["name", "sci", "new"].includes(one(sp.sort)) ? one(sp.sort) : "name") as Filters["sort"],
   };
   const species = await getLiveSpecies();

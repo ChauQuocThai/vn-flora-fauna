@@ -1,11 +1,12 @@
 import type { Species } from "@/lib/types";
 import { moreSpecies } from "./species-more";
+import { FLORA_TRAITS } from "./flora-traits";
 
 /**
  * DỮ LIỆU MẪU (sample data) — được biên soạn ngắn gọn cho mục đích demo.
  * Cần chuyên gia thẩm định và đối chiếu Sách Đỏ Việt Nam / IUCN trước khi xuất bản.
  */
-export const species: Species[] = [
+const rawSpecies: Species[] = [
   ...moreSpecies,
   // ───────────────────────── FAUNA ─────────────────────────
   {
@@ -912,6 +913,10 @@ export const species: Species[] = [
     addedAt: "2026-09-20",
   },
 ];
+
+export const species: Species[] = rawSpecies.map((s) =>
+  !s.traits && FLORA_TRAITS[s.slug] ? { ...s, traits: FLORA_TRAITS[s.slug] } : s,
+);
 
 export function getSpecies(slug: string) {
   return species.find((s) => s.slug === slug);

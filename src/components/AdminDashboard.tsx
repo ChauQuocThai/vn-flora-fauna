@@ -21,6 +21,17 @@ import {
   seedStaticSpeciesToFirestore,
 } from "@/lib/species-admin";
 import { IUCN, REGIONS, t, TAGS } from "@/lib/i18n";
+import {
+  CHARACTERISTICS,
+  GROWTH_HABITAT,
+  GROWTH_RATE,
+  PLANT_FORM,
+  SUNLIGHT,
+  TOPOGRAPHY,
+  TRAIT_GROUP_LABELS,
+  WATER,
+  type PlantTraits,
+} from "@/lib/traits";
 import { TraitIcon } from "./TraitIcon";
 import type { IucnStatus, Kingdom, Locale, RegionId, Species, TagId } from "@/lib/types";
 
@@ -401,6 +412,18 @@ function SpeciesForm({
   const toggleRegion = (id: RegionId) =>
     setField("regions", value.regions.includes(id) ? value.regions.filter((x) => x !== id) : [...value.regions, id]);
 
+  const traits = value.traits ?? {};
+  const setTrait = <K extends keyof PlantTraits>(k: K, v: PlantTraits[K]) =>
+    setField("traits", { ...traits, [k]: v || undefined });
+  const toggleTraitArr = <K extends "topography" | "plantForm" | "growthHabitat" | "characteristics">(
+    k: K,
+    id: string,
+  ) => {
+    const cur = (traits[k] ?? []) as string[];
+    const next = cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id];
+    setField("traits", { ...traits, [k]: next.length ? next : undefined });
+  };
+
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-4 rounded-2xl bg-white p-6 shadow-md ring-2 ring-forest-200">
       <div className="flex items-center justify-between">
@@ -594,6 +617,66 @@ function SpeciesForm({
           })}
         </div>
       </div>
+
+      {/* 7-category plant & landscape traits */}
+      <details className="rounded-xl border border-stone-200 bg-stone-50 p-3">
+        <summary className="cursor-pointer text-xs font-bold uppercase tracking-wider text-forest-800">
+          {vi ? "Phân loại trồng trọt & cảnh quan (7 nhóm)" : "Plant & landscape traits (7 categories)"}
+        </summary>
+        <div className="mt-3 flex flex-col gap-3">
+          <div className="grid gap-3 sm:grid-cols-3">
+            {(
+              [
+                ["sunlight", TRAIT_GROUP_LABELS.sunlight, SUNLIGHT],
+                ["water", TRAIT_GROUP_LABELS.water, WATER],
+                ["growthRate", TRAIT_GROUP_LABELS.growthRate, GROWTH_RATE],
+              ] as const
+            ).map(([key, label, dict]) => (
+              <label key={key} className="text-xs">
+                <span className="font-semibold text-stone-600">{t(label, lang)}</span>
+                <select
+                  value={traits[key] ?? ""}
+                  onChange={(e) => setTrait(key, (e.target.value || undefined) as never)}
+                  className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs"
+                >
+                  <option value="">—</option>
+                  {Object.entries(dict).map(([id, l]) => (
+                    <option key={id} value={id}>{t(l, lang)}</option>
+                  ))}
+                </select>
+              </label>
+            ))}
+          </div>
+
+          {(
+            [
+              ["topography", TRAIT_GROUP_LABELS.topography, TOPOGRAPHY],
+              ["plantForm", TRAIT_GROUP_LABELS.plantForm, PLANT_FORM],
+              ["growthHabitat", TRAIT_GROUP_LABELS.growthHabitat, GROWTH_HABITAT],
+              ["characteristics", TRAIT_GROUP_LABELS.characteristics, CHARACTERISTICS],
+            ] as const
+          ).map(([key, label, dict]) => (
+            <div key={key}>
+              <p className="mb-1 text-xs font-semibold text-stone-600">{t(label, lang)}</p>
+              <div className="flex flex-wrap gap-1.5">
+                {Object.entries(dict).map(([id, l]) => {
+                  const on = ((traits[key] ?? []) as string[]).includes(id);
+                  return (
+                    <button
+                      type="button"
+                      key={id}
+                      onClick={() => toggleTraitArr(key, id)}
+                      className={`rounded-full px-2.5 py-0.5 text-xs ring-1 ${on ? "bg-forest-600 text-white ring-forest-600" : "bg-white text-stone-700 ring-stone-300"}`}
+                    >
+                      {t(l, lang)}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+      </details>
 
       {/* Bilingual text sections */}
       {(

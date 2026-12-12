@@ -4,6 +4,23 @@ import { useEffect, useMemo, useState } from "react";
 import type { Dict } from "@/lib/i18n";
 import { IUCN, REGIONS, t, TAGS } from "@/lib/i18n";
 import type { IucnStatus, Kingdom, Locale, RegionId, Species, TagId } from "@/lib/types";
+import {
+  CHARACTERISTICS,
+  GROWTH_HABITAT,
+  GROWTH_RATE,
+  PLANT_FORM,
+  SUNLIGHT,
+  TOPOGRAPHY,
+  TRAIT_GROUP_LABELS,
+  WATER,
+  type CharacteristicId,
+  type GrowthHabitatId,
+  type GrowthRateId,
+  type PlantFormId,
+  type SunlightId,
+  type TopographyId,
+  type WaterId,
+} from "@/lib/traits";
 import { SpeciesCard } from "./SpeciesCard";
 import { TraitIcon } from "./TraitIcon";
 
@@ -15,6 +32,13 @@ export type Filters = {
   iucn: IucnStatus | "";
   family: string;
   group: string;
+  topo?: TopographyId | "";
+  form?: PlantFormId | "";
+  sun?: SunlightId | "";
+  water?: WaterId | "";
+  rate?: GrowthRateId | "";
+  hab?: GrowthHabitatId | "";
+  char?: CharacteristicId | "";
   sort: "name" | "sci" | "new";
 };
 
@@ -46,6 +70,13 @@ export function SpeciesExplorer({
     if (f.iucn) p.set("iucn", f.iucn);
     if (f.family) p.set("family", f.family);
     if (f.group) p.set("group", f.group);
+    if (f.topo) p.set("topo", f.topo);
+    if (f.form) p.set("form", f.form);
+    if (f.sun) p.set("sun", f.sun);
+    if (f.water) p.set("water", f.water);
+    if (f.rate) p.set("rate", f.rate);
+    if (f.hab) p.set("hab", f.hab);
+    if (f.char) p.set("char", f.char);
     if (f.sort !== "name") p.set("sort", f.sort);
     const qs = p.toString();
     window.history.replaceState(null, "", qs ? `?${qs}` : window.location.pathname);
@@ -59,6 +90,13 @@ export function SpeciesExplorer({
       if (f.iucn && s.iucn !== f.iucn) return false;
       if (f.family && s.family !== f.family) return false;
       if (f.group && s.group.en !== f.group) return false;
+      if (f.topo && !s.traits?.topography?.includes(f.topo)) return false;
+      if (f.form && !s.traits?.plantForm?.includes(f.form)) return false;
+      if (f.sun && s.traits?.sunlight !== f.sun) return false;
+      if (f.water && s.traits?.water !== f.water) return false;
+      if (f.rate && s.traits?.growthRate !== f.rate) return false;
+      if (f.hab && !s.traits?.growthHabitat?.includes(f.hab)) return false;
+      if (f.char && !s.traits?.characteristics?.includes(f.char)) return false;
       if (f.tags.some((tg) => !s.tags.includes(tg))) return false;
       if (q) {
         const hay = norm([s.name.vi, s.name.en, s.scientificName, s.family, ...(s.otherNames ?? [])].join(" "));
@@ -79,7 +117,10 @@ export function SpeciesExplorer({
   const toggleTag = (id: TagId) =>
     set("tags", f.tags.includes(id) ? f.tags.filter((x) => x !== id) : [...f.tags, id]);
 
-  const hasFilters = f.q || f.kingdom || f.tags.length || f.region || f.iucn || f.family || f.group;
+  const hasFilters =
+    f.q || f.kingdom || f.tags.length || f.region || f.iucn || f.family || f.group ||
+    f.topo || f.form || f.sun || f.water || f.rate || f.hab || f.char;
+  const hasTraitFilters = Boolean(f.topo || f.form || f.sun || f.water || f.rate || f.hab || f.char);
 
   const scope = all.filter((s) => !f.kingdom || s.kingdom === f.kingdom);
   const families = [...new Set(scope.map((s) => s.family))].sort();
@@ -184,9 +225,62 @@ export function SpeciesExplorer({
           </select>
         </label>
 
+        <details open={hasTraitFilters} className="rounded-xl border border-stone-200 bg-stone-50/70 p-3">
+          <summary className="cursor-pointer text-xs font-bold uppercase tracking-wider text-forest-800">
+            {lang === "vi" ? "Phân loại trồng trọt & cảnh quan" : "Plant & landscape traits"}
+          </summary>
+          <div className="mt-3 flex flex-col gap-2.5 text-xs">
+            {(
+              [
+                ["topo", TRAIT_GROUP_LABELS.topography, TOPOGRAPHY, f.topo ?? ""],
+                ["form", TRAIT_GROUP_LABELS.plantForm, PLANT_FORM, f.form ?? ""],
+                ["sun", TRAIT_GROUP_LABELS.sunlight, SUNLIGHT, f.sun ?? ""],
+                ["water", TRAIT_GROUP_LABELS.water, WATER, f.water ?? ""],
+                ["rate", TRAIT_GROUP_LABELS.growthRate, GROWTH_RATE, f.rate ?? ""],
+                ["hab", TRAIT_GROUP_LABELS.growthHabitat, GROWTH_HABITAT, f.hab ?? ""],
+                ["char", TRAIT_GROUP_LABELS.characteristics, CHARACTERISTICS, f.char ?? ""],
+              ] as const
+            ).map(([key, label, dict, val]) => (
+              <label key={key} className="block">
+                <span className="mb-1 block font-semibold text-stone-600">{t(label, lang)}</span>
+                <select
+                  value={val}
+                  onChange={(e) => set(key, e.target.value as never)}
+                  className="w-full rounded-lg border border-stone-300 bg-white px-2 py-1.5 text-xs"
+                >
+                  <option value="">{lang === "vi" ? "Tất cả" : "Any"}</option>
+                  {Object.entries(dict).map(([id, l]) => (
+                    <option key={id} value={id}>
+                      {t(l, lang)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ))}
+          </div>
+        </details>
+
         {hasFilters ? (
           <button
-            onClick={() => setF({ q: "", kingdom: "", tags: [], region: "", iucn: "", family: "", group: "", sort: f.sort })}
+            onClick={() =>
+              setF({
+                q: "",
+                kingdom: "",
+                tags: [],
+                region: "",
+                iucn: "",
+                family: "",
+                group: "",
+                topo: "",
+                form: "",
+                sun: "",
+                water: "",
+                rate: "",
+                hab: "",
+                char: "",
+                sort: f.sort,
+              })
+            }
             className="text-sm font-semibold text-red-700 hover:underline"
           >
             ✕ {d.list.clear}

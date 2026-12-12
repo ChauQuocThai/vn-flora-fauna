@@ -6,6 +6,17 @@ import { getLiveSpecies, getLiveSpeciesBySlug } from "@/lib/species-store";
 import { getDict, hasLocale, IUCN, locales, REGIONS, t, TAGS } from "@/lib/i18n";
 import { SpeciesArt, SpeciesCard } from "@/components/SpeciesCard";
 import { TraitIcon } from "@/components/TraitIcon";
+import {
+  CHARACTERISTICS,
+  GROWTH_HABITAT,
+  GROWTH_RATE,
+  PLANT_FORM,
+  SUNLIGHT,
+  TOPOGRAPHY,
+  TRAIT_GROUP_LABELS,
+  WATER,
+  formatTraitList,
+} from "@/lib/traits";
 import { getPhoto } from "@/data/photos";
 
 export function generateStaticParams() {
@@ -146,6 +157,57 @@ export default async function SpeciesDetail({ params }: PageProps<"/[lang]/speci
               <p className="mt-2 leading-relaxed text-stone-700">{t(x.body, lang)}</p>
             </section>
           ))}
+          {s.traits ? (
+            <section className="scroll-mt-20 rounded-2xl bg-white p-6 ring-1 ring-stone-200">
+              <h2 className="text-lg font-bold text-forest-800">
+                {lang === "vi" ? "Phân loại sinh trưởng & cảnh quan" : "Plant & landscape traits"}
+              </h2>
+              <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
+                {s.traits.topography?.length ? (
+                  <div>
+                    <dt className="text-xs font-bold uppercase text-stone-500">{t(TRAIT_GROUP_LABELS.topography, lang)}</dt>
+                    <dd className="mt-0.5 text-stone-800">{formatTraitList(s.traits.topography, TOPOGRAPHY, lang)}</dd>
+                  </div>
+                ) : null}
+                {s.traits.plantForm?.length ? (
+                  <div>
+                    <dt className="text-xs font-bold uppercase text-stone-500">{t(TRAIT_GROUP_LABELS.plantForm, lang)}</dt>
+                    <dd className="mt-0.5 text-stone-800">{formatTraitList(s.traits.plantForm, PLANT_FORM, lang)}</dd>
+                  </div>
+                ) : null}
+                {s.traits.sunlight ? (
+                  <div>
+                    <dt className="text-xs font-bold uppercase text-stone-500">{t(TRAIT_GROUP_LABELS.sunlight, lang)}</dt>
+                    <dd className="mt-0.5 text-stone-800">{t(SUNLIGHT[s.traits.sunlight], lang)}</dd>
+                  </div>
+                ) : null}
+                {s.traits.water ? (
+                  <div>
+                    <dt className="text-xs font-bold uppercase text-stone-500">{t(TRAIT_GROUP_LABELS.water, lang)}</dt>
+                    <dd className="mt-0.5 text-stone-800">{t(WATER[s.traits.water], lang)}</dd>
+                  </div>
+                ) : null}
+                {s.traits.growthRate ? (
+                  <div>
+                    <dt className="text-xs font-bold uppercase text-stone-500">{t(TRAIT_GROUP_LABELS.growthRate, lang)}</dt>
+                    <dd className="mt-0.5 text-stone-800">{t(GROWTH_RATE[s.traits.growthRate], lang)}</dd>
+                  </div>
+                ) : null}
+                {s.traits.growthHabitat?.length ? (
+                  <div className="sm:col-span-2">
+                    <dt className="text-xs font-bold uppercase text-stone-500">{t(TRAIT_GROUP_LABELS.growthHabitat, lang)}</dt>
+                    <dd className="mt-0.5 text-stone-800">{formatTraitList(s.traits.growthHabitat, GROWTH_HABITAT, lang)}</dd>
+                  </div>
+                ) : null}
+                {s.traits.characteristics?.length ? (
+                  <div className="sm:col-span-2">
+                    <dt className="text-xs font-bold uppercase text-stone-500">{t(TRAIT_GROUP_LABELS.characteristics, lang)}</dt>
+                    <dd className="mt-0.5 text-stone-800">{formatTraitList(s.traits.characteristics, CHARACTERISTICS, lang)}</dd>
+                  </div>
+                ) : null}
+              </dl>
+            </section>
+          ) : null}
           <p className="rounded-xl bg-amber-50 p-4 text-xs text-amber-900 ring-1 ring-amber-200">⚠️ {d.detail.disclaimer}</p>
           <p className="text-xs text-stone-500">
             {d.detail.updated}: {new Date(s.addedAt).toLocaleDateString(lang === "vi" ? "vi-VN" : "en-GB")}
