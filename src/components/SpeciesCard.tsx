@@ -4,7 +4,7 @@ import type { Locale, Species } from "@/lib/types";
 import { getPhoto } from "@/data/photos";
 
 export function SpeciesArt({ s, className = "", alt }: { s: Species; className?: string; alt?: string }) {
-  const photo = getPhoto(s.slug);
+  const photo = s.photo ?? getPhoto(s.slug);
   if (photo) {
     return (
       <div className={`relative overflow-hidden bg-stone-200 ${className}`}>

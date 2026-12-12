@@ -25,6 +25,9 @@ export function Header({ lang, d }: { lang: Locale; d: Dict }) {
           <Link className="rounded-md px-3 py-2 hover:bg-forest-50 hover:text-forest-700" href={`/${lang}/about`}>
             {d.nav.about}
           </Link>
+          <Link className="rounded-md px-3 py-2 text-stone-500 hover:bg-forest-50 hover:text-forest-700" href={`/${lang}/admin`}>
+            {d.nav.admin}
+          </Link>
         </nav>
         <Suspense fallback={<div className="h-7 w-20" />}>
           <LangSwitch lang={lang} />

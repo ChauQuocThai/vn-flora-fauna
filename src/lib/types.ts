@@ -49,6 +49,7 @@ export type Species = {
   /** Visual placeholder until licensed photos are added */
   emoji: string;
   hue: number;
+  photo?: { url: string; author: string; license: string; page?: string };
   summary: L;
   identification: L;
   habitat: L;

@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import type { Locale } from "@/lib/types";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getSpecies, species } from "@/data/species";
+import { getLiveSpecies } from "@/lib/species-store";
 import { getDict, hasLocale, IUCN, REGIONS, t, TAGS } from "@/lib/i18n";
 import { SpeciesArt } from "@/components/SpeciesCard";
 
@@ -31,9 +31,11 @@ async function CompareView({
 }) {
   const d = getDict(lang);
   const sp = await searchParams;
+  const species = await getLiveSpecies();
   const pick = (k: string) => {
     const v = sp[k];
-    return getSpecies(Array.isArray(v) ? v[0] : (v ?? ""));
+    const slug = Array.isArray(v) ? v[0] : (v ?? "");
+    return species.find((x) => x.slug === slug);
   };
   const a = pick("a");
   const b = pick("b");

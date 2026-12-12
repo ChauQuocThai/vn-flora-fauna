@@ -48,7 +48,7 @@ export const IUCN: Record<IucnStatus, L & { color: string }> = {
 const vi = {
   siteName: "Động Thực Vật Việt Nam",
   siteTagline: "Cổng tra cứu hệ động thực vật Việt Nam",
-  nav: { home: "Trang chủ", species: "Tra cứu loài", compare: "So sánh", about: "Giới thiệu" },
+  nav: { home: "Trang chủ", species: "Tra cứu loài", compare: "So sánh", about: "Giới thiệu", admin: "Quản trị" },
   compare: { title: "So sánh loài", intro: "Chọn hai loài để đối chiếu đặc điểm nhận dạng, sinh cảnh và tình trạng bảo tồn.", choose: "Chọn loài…", go: "So sánh" },
   hero: {
     title: "Khám phá đa dạng sinh học Việt Nam",
@@ -128,7 +128,7 @@ export type Dict = typeof vi;
 const en: Dict = {
   siteName: "Vietnam Flora & Fauna",
   siteTagline: "A reference portal for Vietnam's plants and animals",
-  nav: { home: "Home", species: "Species", compare: "Compare", about: "About" },
+  nav: { home: "Home", species: "Species", compare: "Compare", about: "About", admin: "Admin" },
   compare: { title: "Compare species", intro: "Pick two species to compare identification, habitat and conservation status side by side.", choose: "Choose a species…", go: "Compare" },
   hero: {
     title: "Discover Vietnam's biodiversity",

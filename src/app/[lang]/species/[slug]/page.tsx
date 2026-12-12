@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getSpecies, species } from "@/data/species";
+import { species } from "@/data/species";
+import { getLiveSpecies, getLiveSpeciesBySlug } from "@/lib/species-store";
 import { getDict, hasLocale, IUCN, locales, REGIONS, t, TAGS } from "@/lib/i18n";
 import { SpeciesArt, SpeciesCard } from "@/components/SpeciesCard";
 import { getPhoto } from "@/data/photos";
@@ -12,7 +13,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/species/[slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
-  const s = getSpecies(slug);
+  const s = await getLiveSpeciesBySlug(slug);
   if (!s || !hasLocale(lang)) return {};
   return { title: `${t(s.name, lang)} (${s.scientificName})`, description: t(s.summary, lang) };
 }
@@ -20,10 +21,11 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/species/[s
 export default async function SpeciesDetail({ params }: PageProps<"/[lang]/species/[slug]">) {
   const { lang, slug } = await params;
   if (!hasLocale(lang)) notFound();
-  const s = getSpecies(slug);
+  const all = await getLiveSpecies();
+  const s = all.find((x) => x.slug === slug);
   if (!s) notFound();
   const d = getDict(lang);
-  const photo = getPhoto(s.slug);
+  const photo = s.photo ?? getPhoto(s.slug);
   const sections = [
     { id: "summary", title: d.detail.summary, body: s.summary },
     { id: "identification", title: d.detail.identification, body: s.identification },
@@ -32,7 +34,7 @@ export default async function SpeciesDetail({ params }: PageProps<"/[lang]/speci
     s.conservation && { id: "conservation", title: d.detail.conservation, body: s.conservation },
   ].filter(Boolean) as { id: string; title: string; body: typeof s.summary }[];
 
-  const related = species
+  const related = all
     .filter((x) => x.slug !== s.slug && (x.family === s.family || x.group.en === s.group.en))
     .slice(0, 4);
 

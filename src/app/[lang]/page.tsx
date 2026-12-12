@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { species, getSpecies } from "@/data/species";
+import { getLiveSpecies } from "@/lib/species-store";
 import { getDict, hasLocale, REGIONS, t, TAGS } from "@/lib/i18n";
 import type { L, RegionId, TagId } from "@/lib/types";
 import { SpeciesArt, SpeciesCard } from "@/components/SpeciesCard";
@@ -40,6 +40,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   if (!hasLocale(lang)) notFound();
   const d = getDict(lang);
 
+  const species = await getLiveSpecies();
   const latest = [...species].sort((a, b) => b.addedAt.localeCompare(a.addedAt)).slice(0, 10);
   const stats = [
     { label: d.stats.flora, value: species.filter((s) => s.kingdom === "flora").length, href: `/${lang}/species?kingdom=flora` },
@@ -47,8 +48,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     { label: d.stats.endemic, value: species.filter((s) => s.tags.includes("endemic")).length, href: `/${lang}/species?tag=endemic` },
     { label: d.stats.threatened, value: species.filter((s) => s.tags.includes("threatened")).length, href: `/${lang}/species?tag=threatened` },
   ];
-  const plant = getSpecies(PLANT_OF_MONTH)!;
-  const animal = getSpecies(ANIMAL_OF_MONTH)!;
+  const plant = species.find((s) => s.slug === PLANT_OF_MONTH) ?? species[0];
+  const animal = species.find((s) => s.slug === ANIMAL_OF_MONTH) ?? species[0];
 
   return (
     <>

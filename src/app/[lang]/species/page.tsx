@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import type { Locale } from "@/lib/types";
 import type { Metadata } from "next";
-import { species } from "@/data/species";
+import { getLiveSpecies } from "@/lib/species-store";
 import { getDict, hasLocale } from "@/lib/i18n";
 import { SpeciesExplorer, type Filters } from "@/components/SpeciesExplorer";
 
@@ -46,5 +46,6 @@ async function Results({
     group: one(sp.group),
     sort: (["name", "sci", "new"].includes(one(sp.sort)) ? one(sp.sort) : "name") as Filters["sort"],
   };
+  const species = await getLiveSpecies();
   return <SpeciesExplorer lang={lang} d={getDict(lang)} all={species} initial={initial} />;
 }
