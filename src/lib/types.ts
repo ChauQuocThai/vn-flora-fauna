@@ -32,7 +32,12 @@ export type TagId =
   | "wetland"
   | "street-tree"
   | "wildlife"
-  | "invasive";
+  | "invasive"
+  | "full-sun"
+  | "partial-shade"
+  | "moderate-water"
+  | "water-loving"
+  | "drought-tolerant";
 
 export type Species = {
   slug: string;

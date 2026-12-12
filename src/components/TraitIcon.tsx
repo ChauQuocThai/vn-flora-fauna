@@ -15,6 +15,11 @@ const COLOR_BY_TAG: Record<TagId, string> = {
   coastal: "text-teal-600",
   wetland: "text-sky-600",
   "street-tree": "text-emerald-600",
+  "full-sun": "text-amber-500",
+  "partial-shade": "text-amber-600",
+  "moderate-water": "text-orange-500",
+  "water-loving": "text-cyan-600",
+  "drought-tolerant": "text-orange-600",
 };
 
 export function TraitIcon({ id, className = "h-10 w-10" }: { id: TagId; className?: string }) {
@@ -148,6 +153,50 @@ function renderGlyph(id: TagId) {
           <path d="M14 23a6 6 0 1 1 2-11.6A5.5 5.5 0 0 1 26 14a5.5 5.5 0 0 1 2 9H14z" />
           <path d="M21 23v6" />
           <path d="M8 38l8-9h16l8 9M24 30v2M24 35v3" />
+        </>
+      );
+    case "full-sun":
+      return (
+        <>
+          <circle cx="24" cy="24" r="8" />
+          <path d="M24 7v5M24 36v5M7 24h5M36 24h5M12 12l3.5 3.5M32.5 32.5L36 36M36 12l-3.5 3.5M15.5 32.5L12 36" />
+        </>
+      );
+    case "partial-shade":
+      return (
+        <>
+          <circle cx="20" cy="18" r="6" />
+          <path d="M20 7v3M9 18h3M12.2 10.2l2.1 2.1M27.8 10.2l-2.1 2.1" />
+          <path d="M18 35h16a6 6 0 0 0 1-11.9A7.5 7.5 0 0 0 20.5 22a6.5 6.5 0 0 0-2.5 13z" />
+        </>
+      );
+    case "moderate-water":
+      return (
+        <>
+          {/* Watering can like NParks */}
+          <path d="M17 21h14l2 14H15l2-14z" />
+          <path d="M31 23c4 0 6 2 6 5s-2 5-5 5" />
+          <path d="M16 25l-7-6" />
+          <path d="M8 17l2 3" />
+          <path d="M19 21c0-4 2-7 5-7s5 3 5 7" />
+        </>
+      );
+    case "water-loving":
+      return (
+        <>
+          <path d="M16 11c4 5 7 9 7 13a7 7 0 1 1-14 0c0-4 3-8 7-13z" />
+          <path d="M32 15c3.5 4.5 6 8 6 11a6 6 0 1 1-12 0c0-3 2.5-6.5 6-11z" />
+          <path d="M8 39c4 2 8 2 12 0s8-2 12 0 6 2 8 0" />
+        </>
+      );
+    case "drought-tolerant":
+      return (
+        <>
+          {/* Cactus like NParks */}
+          <path d="M21 40V14a3 3 0 0 1 6 0v26" />
+          <path d="M21 26h-4a3 3 0 0 1-3-3v-5a2.5 2.5 0 0 1 5 0v3h2" />
+          <path d="M27 23h4a3 3 0 0 0 3-3v-4a2.5 2.5 0 0 0-5 0v2h-2" />
+          <path d="M15 40h18" />
         </>
       );
   }

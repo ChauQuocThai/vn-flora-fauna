@@ -22,6 +22,11 @@ export const TAGS: Record<TagId, L & { icon: string }> = {
   "street-tree": { vi: "Cây đường phố", en: "Street tree", icon: "🏙️" },
   wildlife: { vi: "Thu hút động vật", en: "Wildlife-attracting", icon: "🐝" },
   invasive: { vi: "Ngoại lai xâm hại", en: "Invasive alien", icon: "⚠️" },
+  "full-sun": { vi: "Ưa nắng", en: "Full sun", icon: "☀️" },
+  "partial-shade": { vi: "Ưa bóng / bán phần", en: "Partial shade", icon: "⛅" },
+  "moderate-water": { vi: "Nước vừa", en: "Moderate water", icon: "🚿" },
+  "water-loving": { vi: "Ưa ẩm / nước", en: "Water-loving", icon: "💦" },
+  "drought-tolerant": { vi: "Chịu hạn", en: "Drought tolerant", icon: "🌵" },
 };
 
 export const REGIONS: Record<RegionId, L> = {
