@@ -166,5 +166,197 @@
     "author": "Wouter Hagens",
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:Eichhornia_crassipes_C.jpg"
+  },
+  "elephas-maximus": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Elephas_maximus_%28Bandipur%29.jpg/960px-Elephas_maximus_%28Bandipur%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Yathin S Krishnappa",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Elephas_maximus_(Bandipur).jpg"
+  },
+  "nomascus-leucogenys": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Witwanggibbon_M.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Hasekamp at Dutch Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Witwanggibbon_M.jpg"
+  },
+  "neofelis-nebulosa": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Neofelis_nebulosa%2C_Clouded_leopard.jpg/960px-Neofelis_nebulosa%2C_Clouded_leopard.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Rushenb",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Neofelis_nebulosa,_Clouded_leopard.jpg"
+  },
+  "ursus-thibetanus": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Ursus_thibetanus_3_%28Wroclaw_zoo%29.JPG/960px-Ursus_thibetanus_3_%28Wroclaw_zoo%29.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Guérin Nicolas (messages)",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ursus_thibetanus_3_(Wroclaw_zoo).JPG"
+  },
+  "muntiacus-vuquangensis": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Muntiacus_muntjak_02_MWNH_152_retusche.jpg/960px-Muntiacus_muntjak_02_MWNH_152_retusche.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Klaus Rassinger und Gerhard Cammerer, Museum Wiesbaden, derivative work Lämpel",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Muntiacus_muntjak_02_MWNH_152_retusche.jpg"
+  },
+  "cuora-bourreti": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Bourreti.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Torsten Blanck, aka Cuora at en.wikipedia / Later version(s) were uploaded by Skier Dude at en.wikipedia.",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bourreti.jpg"
+  },
+  "crocodylus-siamensis": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Crocodylus_siamensis_in_moscow_zoo_01.jpg/960px-Crocodylus_siamensis_in_moscow_zoo_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Rigelus",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Crocodylus_siamensis_in_moscow_zoo_01.jpg"
+  },
+  "buceros-bicornis": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Great_hornbill_Photograph_by_Shantanu_Kuveskar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Shantanu Kuveskar",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Great_hornbill_Photograph_by_Shantanu_Kuveskar.jpg"
+  },
+  "pavo-muticus": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Javan_Green_Peafowl_in_Baluran_National_Park.jpg/960px-Javan_Green_Peafowl_in_Baluran_National_Park.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Panji Gusti Akbar",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Javan_Green_Peafowl_in_Baluran_National_Park.jpg"
+  },
+  "polyplectron-germaini": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Germain%27s_Peacock-Pheasant_%28male%29_IMG_7861_copy.jpg/960px-Germain%27s_Peacock-Pheasant_%28male%29_IMG_7861_copy.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "JJ Harrison",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Germain%27s_Peacock-Pheasant_(male)_IMG_7861_copy.jpg"
+  },
+  "chelonia-mydas": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Green_sea_turtle_%28Chelonia_mydas%29_Moorea.jpg/960px-Green_sea_turtle_%28Chelonia_mydas%29_Moorea.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Green_sea_turtle_(Chelonia_mydas)_Moorea.jpg"
+  },
+  "dugong-dugon": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Dugong.JPG/960px-Dugong.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Gejuni",
+    "license": "CC BY-SA 3.0 de",
+    "page": "https://commons.wikimedia.org/wiki/File:Dugong.JPG"
+  },
+  "pangasianodon-gigas": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Pangasianodon_gigas_in_Gifu_World_Fresh_Water_Aquarium_-_2.jpg/960px-Pangasianodon_gigas_in_Gifu_World_Fresh_Water_Aquarium_-_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "KKPCW",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pangasianodon_gigas_in_Gifu_World_Fresh_Water_Aquarium_-_2.jpg"
+  },
+  "trimeresurus-albolabris": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Trimeresurus_albolabris_male.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "W.A. Djatmiko",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Trimeresurus_albolabris_male.jpg"
+  },
+  "aquilaria-crassna": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Gardenology.org-IMG_8103_qsbg11mar.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Raffi Kojian",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gardenology.org-IMG_8103_qsbg11mar.jpg"
+  },
+  "glyptostrobus-pensilis": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Glyptostrobus_pensilis_-_UC_Davis_Arboretum_-_DSC03384.JPG/960px-Glyptostrobus_pensilis_-_UC_Davis_Arboretum_-_DSC03384.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Daderot",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Glyptostrobus_pensilis_-_UC_Davis_Arboretum_-_DSC03384.JPG"
+  },
+  "pinus-krempfii": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Pinus_krempfii_Lecomte%2C_1921.jpg/960px-Pinus_krempfii_Lecomte%2C_1921.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "en:Paul Henri Lecomte",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Pinus_krempfii_Lecomte,_1921.jpg"
+  },
+  "dipterocarpus-alatus": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Chiang_Mai_City_Pillar_Shrine_%28I%29.jpg/960px-Chiang_Mai_City_Pillar_Shrine_%28I%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "This Photo was taken by Supanut Arunoprayote. Feel free to use any of my images, but please mention me as the author and may send me a message. (สามารถใช้ภาพได้อิสระ แต่กรุณาใส่เครดิตผู้ถ่ายและอาจส่งข้อความบอกกล่าวด้วย) Please do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved.Please if you think that any changes should be required, please inform the author.Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract.",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Chiang_Mai_City_Pillar_Shrine_(I).jpg"
+  },
+  "hopea-odorata": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Leaves_of_Hopea_odorata.jpg/960px-Leaves_of_Hopea_odorata.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Silviculture at Vietnamese Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Leaves_of_Hopea_odorata.jpg"
+  },
+  "lagerstroemia-speciosa": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Jarul.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "The original uploader was Lokenrc at English Wikipedia.",
+    "license": "CC BY 2.5",
+    "page": "https://commons.wikimedia.org/wiki/File:Jarul.jpg"
+  },
+  "cassia-fistula": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Golden_shower_tree.jpg/960px-Golden_shower_tree.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Banswalhemant",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Golden_shower_tree.jpg"
+  },
+  "bombax-ceiba": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Bombax_Ceiba_in_Shatin.jpg/960px-Bombax_Ceiba_in_Shatin.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "VintageHygrometer",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bombax_Ceiba_in_Shatin.jpg"
+  },
+  "avicennia-marina": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Mature_mangrove_tree_%28Avicennia_marina%29_at_edge_of_Lake_Be_Malae.jpg/960px-Mature_mangrove_tree_%28Avicennia_marina%29_at_edge_of_Lake_Be_Malae.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Colin Trainor",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mature_mangrove_tree_(Avicennia_marina)_at_edge_of_Lake_Be_Malae.jpg"
+  },
+  "sonneratia-caseolaris": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Mangrove_Apple.JPG/960px-Mangrove_Apple.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Anton",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mangrove_Apple.JPG"
+  },
+  "nypa-fruticans": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Nipa_palms.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Qaalvin",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nipa_palms.jpg"
+  },
+  "cinnamomum-cassia": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Cinnamomum_aromaticum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-039_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Cinnamomum_aromaticum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-039_cropped.jpg"
+  },
+  "illicium-verum": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Illicium_verum_1zz.jpg/960px-Illicium_verum_1zz.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Photo by David J. Stang",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Illicium_verum_1zz.jpg"
+  },
+  "camellia-sinensis": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Csinensis.jpg/960px-Csinensis.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "AxelBoldt at en.wikipedia",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Csinensis.jpg"
+  },
+  "dendrobium-nobile": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Dendrobium_nobile_-_flower_view_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Fan Wen",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dendrobium_nobile_-_flower_view_01.jpg"
+  },
+  "nymphaea-pubescens": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Nymphaea_pubescens_JNTBGRI.jpg/960px-Nymphaea_pubescens_JNTBGRI.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Shishirdasika",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nymphaea_pubescens_JNTBGRI.jpg"
+  },
+  "casuarina-equisetifolia": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Casuarina_equisetifolia_-_Darwin_NT.jpg/960px-Casuarina_equisetifolia_-_Darwin_NT.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Bidgee",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Casuarina_equisetifolia_-_Darwin_NT.jpg"
+  },
+  "chromolaena-odorata": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Chromolaena_odorata_by_Ashasathees.jpg/960px-Chromolaena_odorata_by_Ashasathees.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Ashasathees",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Chromolaena_odorata_by_Ashasathees.jpg"
   }
 }

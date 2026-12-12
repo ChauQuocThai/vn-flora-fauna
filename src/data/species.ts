@@ -1,10 +1,12 @@
 import type { Species } from "@/lib/types";
+import { moreSpecies } from "./species-more";
 
 /**
  * DỮ LIỆU MẪU (sample data) — được biên soạn ngắn gọn cho mục đích demo.
  * Cần chuyên gia thẩm định và đối chiếu Sách Đỏ Việt Nam / IUCN trước khi xuất bản.
  */
 export const species: Species[] = [
+  ...moreSpecies,
   // ───────────────────────── FAUNA ─────────────────────────
   {
     slug: "pseudoryx-nghetinhensis",

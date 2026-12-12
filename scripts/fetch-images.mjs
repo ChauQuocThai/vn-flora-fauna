@@ -1,8 +1,9 @@
 // Fetches one freely-licensed lead image per species from Wikipedia/Wikimedia Commons
 // and stores URL + license + author in src/data/images.json. Run: node scripts/fetch-images.mjs
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const src = readFileSync("src/data/species.ts", "utf8");
+const files = readdirSync("src/data").filter((f) => /^species.*\.ts$/.test(f));
+const src = files.map((f) => readFileSync(`src/data/${f}`, "utf8")).join("\n");
 const slugs = [...src.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
 const sci = [...src.matchAll(/scientificName:\s*"([^"]+)"/g)].map((m) => m[1]);
 const UA = { "User-Agent": "vn-flora-fauna/0.1 (educational project)" };
@@ -19,8 +20,11 @@ const api = async (host, params) => {
   throw new Error("rate limited");
 };
 
-const out = {};
+const out = existsSync("src/data/images.json")
+  ? JSON.parse(readFileSync("src/data/images.json", "utf8"))
+  : {};
 for (let i = 0; i < slugs.length; i++) {
+  if (out[slugs[i]]) continue;
   const name = sci[i];
   try {
     const j = await api("en.wikipedia.org", {
