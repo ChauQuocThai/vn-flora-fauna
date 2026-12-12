@@ -21,6 +21,7 @@ import {
   seedStaticSpeciesToFirestore,
 } from "@/lib/species-admin";
 import { IUCN, REGIONS, t, TAGS } from "@/lib/i18n";
+import { TraitIcon } from "./TraitIcon";
 import type { IucnStatus, Kingdom, Locale, RegionId, Species, TagId } from "@/lib/types";
 
 const slugify = (s: string) =>
@@ -565,9 +566,10 @@ function SpeciesForm({
                 type="button"
                 key={id}
                 onClick={() => toggleTag(id)}
-                className={`rounded-full px-2.5 py-1 text-xs ring-1 ${on ? "bg-forest-600 text-white ring-forest-600" : "bg-white text-stone-700 ring-stone-300"}`}
+                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs ring-1 ${on ? "bg-forest-600 text-white ring-forest-600" : "bg-white text-stone-700 ring-stone-300"}`}
               >
-                {TAGS[id].icon} {t(TAGS[id], lang)}
+                <TraitIcon id={id} className={`h-4 w-4 shrink-0 ${on ? "!text-white" : ""}`} />
+                {t(TAGS[id], lang)}
               </button>
             );
           })}

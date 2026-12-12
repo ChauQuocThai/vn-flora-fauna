@@ -5,6 +5,7 @@ import { species } from "@/data/species";
 import { getLiveSpecies, getLiveSpeciesBySlug } from "@/lib/species-store";
 import { getDict, hasLocale, IUCN, locales, REGIONS, t, TAGS } from "@/lib/i18n";
 import { SpeciesArt, SpeciesCard } from "@/components/SpeciesCard";
+import { TraitIcon } from "@/components/TraitIcon";
 import { getPhoto } from "@/data/photos";
 
 export function generateStaticParams() {
@@ -106,17 +107,18 @@ export default async function SpeciesDetail({ params }: PageProps<"/[lang]/speci
           </dl>
 
           <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-wider text-stone-500">{d.detail.tags}</p>
-            <div className="flex flex-wrap gap-2">
+            <p className="mb-3 text-xs font-bold uppercase tracking-wider text-stone-500">{d.detail.tags}</p>
+            <div className="grid grid-cols-4 gap-3 sm:grid-cols-6">
               {s.tags.map((tg) => (
                 <Link
                   key={tg}
                   href={`/${lang}/species?tag=${tg}`}
-                  className={`rounded-full px-3 py-1 text-xs font-medium ring-1 ${
-                    tg === "invasive" ? "bg-red-50 text-red-800 ring-red-200" : "bg-white text-forest-800 ring-forest-200 hover:bg-forest-50"
-                  }`}
+                  className="group flex flex-col items-center gap-1.5 rounded-xl p-2 text-center transition hover:bg-forest-50"
                 >
-                  {TAGS[tg].icon} {t(TAGS[tg], lang)}
+                  <TraitIcon id={tg} className="h-11 w-11 transition group-hover:scale-105" />
+                  <span className="text-[11px] font-medium leading-tight text-stone-700 group-hover:text-forest-800">
+                    {t(TAGS[tg], lang)}
+                  </span>
                 </Link>
               ))}
             </div>

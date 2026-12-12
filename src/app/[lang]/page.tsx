@@ -4,6 +4,7 @@ import { getLiveSpecies } from "@/lib/species-store";
 import { getDict, hasLocale, REGIONS, t, TAGS } from "@/lib/i18n";
 import type { L, RegionId, TagId } from "@/lib/types";
 import { SpeciesArt, SpeciesCard } from "@/components/SpeciesCard";
+import { TraitIcon } from "@/components/TraitIcon";
 
 const PLANT_OF_MONTH = "alstonia-scholaris";
 const ANIMAL_OF_MONTH = "pseudoryx-nghetinhensis";
@@ -142,7 +143,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
                 href={`/${lang}/species?tag=${id}`}
                 className="flex flex-col items-center gap-1 rounded-xl bg-white p-4 text-center shadow-sm ring-1 ring-stone-200 hover:bg-forest-50 hover:ring-forest-200"
               >
-                <span className="text-2xl">{TAGS[id].icon}</span>
+                <TraitIcon id={id} className="h-9 w-9" />
                 <span className="text-sm font-medium text-forest-900">{t(TAGS[id], lang)}</span>
                 <span className="text-xs text-stone-500">{count}</span>
               </Link>
