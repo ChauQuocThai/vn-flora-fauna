@@ -1,5 +1,6 @@
 import type { Species } from "@/lib/types";
 import { moreSpecies } from "./species-more";
+import { speciesBatch3 } from "./species-100";
 import { FLORA_TRAITS } from "./flora-traits";
 
 /**
@@ -7,6 +8,7 @@ import { FLORA_TRAITS } from "./flora-traits";
  * Cần chuyên gia thẩm định và đối chiếu Sách Đỏ Việt Nam / IUCN trước khi xuất bản.
  */
 const rawSpecies: Species[] = [
+  ...speciesBatch3,
   ...moreSpecies,
   // ───────────────────────── FAUNA ─────────────────────────
   {

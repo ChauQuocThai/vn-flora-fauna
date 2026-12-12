@@ -400,5 +400,179 @@
     "author": "Mokkie",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Snake_Plant_(Sansevieria_trifasciata_%27Laurentii%27).jpg"
+  },
+  "panthera-tigris": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Bengal_tiger_%28Panthera_tigris_tigris%29_female_3_crop.jpg/960px-Bengal_tiger_%28Panthera_tigris_tigris%29_female_3_crop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_(Panthera_tigris_tigris)_female_3_crop.jpg"
+  },
+  "nomascus-siki": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Southern_white-cheeked_gibbon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "F.Spangenberg",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Southern_white-cheeked_gibbon.jpg"
+  },
+  "pygathrix-cinerea": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Cuc.Phuong.Primate.Rehab.center.jpg/960px-Cuc.Phuong.Primate.Rehab.center.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "http://wikitravel.org/en/Special:Contributions/David_Straub",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Cuc.Phuong.Primate.Rehab.center.jpg"
+  },
+  "rhinopithecus-avunculus": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Tonkin_snub-nosed_monkeys_%28Rhinopithecus_avunculus%29.jpg/960px-Tonkin_snub-nosed_monkeys_%28Rhinopithecus_avunculus%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Quyet Le",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tonkin_snub-nosed_monkeys_(Rhinopithecus_avunculus).jpg"
+  },
+  "capricornis-milneedwardsii": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Serow_Capricornis_sumatraensis.JPG/960px-Serow_Capricornis_sumatraensis.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Melanochromis",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Serow_Capricornis_sumatraensis.JPG"
+  },
+  "arctictis-binturong": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Binturong_in_Overloon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Tassilo Rau",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Binturong_in_Overloon.jpg"
+  },
+  "lutrogale-perspicillata": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Smooth-coated_otter_%28Lutrogale_perspicillata%29_Kota_Kinabatangan.jpg/960px-Smooth-coated_otter_%28Lutrogale_perspicillata%29_Kota_Kinabatangan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Smooth-coated_otter_(Lutrogale_perspicillata)_Kota_Kinabatangan.jpg"
+  },
+  "leptoptilos-dubius": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Leptoptilos_dubius_%28Assam%2C_2007%29.jpg/960px-Leptoptilos_dubius_%28Assam%2C_2007%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Yathin S Krishnappa",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Leptoptilos_dubius_(Assam,_2007).jpg"
+  },
+  "pelecanus-philippensis": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Spot-billed_pelicans_%28Pelecanus_philippensis%29_Pearaing.jpg/960px-Spot-billed_pelicans_%28Pelecanus_philippensis%29_Pearaing.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Charles J. Sharp",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Spot-billed_pelicans_(Pelecanus_philippensis)_Pearaing.jpg"
+  },
+  "alcedo-atthis": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Alcedo_atthis_-England-8_%28cropped%29.jpg/960px-Alcedo_atthis_-England-8_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Tony Wood",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Alcedo_atthis_-England-8_(cropped).jpg"
+  },
+  "tyto-alba": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Barn_Owl%2C_Lancashire.jpg/960px-Barn_Owl%2C_Lancashire.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Steven Ward",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Barn_Owl,_Lancashire.jpg"
+  },
+  "varanus-salvator": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Varanus_salvator_-_01.jpg/960px-Varanus_salvator_-_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Carlos Delgado",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Varanus_salvator_-_01.jpg"
+  },
+  "python-bivittatus": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Brooding_female_Python_molurus_bivittatus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "author": "Tigerpython",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Brooding_female_Python_molurus_bivittatus.jpg"
+  },
+  "gekko-gecko": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Gekko_gecko_192144834.jpg/960px-Gekko_gecko_192144834.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Gerard Chartier",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Gekko_gecko_192144834.jpg"
+  },
+  "tectona-grandis": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Starr_010304-0485_Tectona_grandis.jpg/960px-Starr_010304-0485_Tectona_grandis.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Forest &amp; Kim Starr",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Starr_010304-0485_Tectona_grandis.jpg"
+  },
+  "pterocarpus-macrocarpus": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/PterocarpusMacrocarpus.jpg/960px-PterocarpusMacrocarpus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "James J. Ludemann",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:PterocarpusMacrocarpus.jpg"
+  },
+  "afzelia-xylocarpa": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Afzelia_xylocarpa_Luang_Prabang%2C_Laos_%3B_les_gousses_s%27ouvrent_sur_l%27arbre.jpg/960px-Afzelia_xylocarpa_Luang_Prabang%2C_Laos_%3B_les_gousses_s%27ouvrent_sur_l%27arbre.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Bibamwen",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Afzelia_xylocarpa_Luang_Prabang,_Laos_;_les_gousses_s%27ouvrent_sur_l%27arbre.jpg"
+  },
+  "lagerstroemia-calyculata": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Sralao.jpg/960px-Sralao.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "3coma14",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Sralao.jpg"
+  },
+  "artocarpus-heterophyllus": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/The_jackfruit_is_holding_on_to_the_tree.jpg/960px-The_jackfruit_is_holding_on_to_the_tree.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "This work was made by Tushar Hossain and released under the license(s) stated below. Please feel free to use it for any purpose as long as you credit Tushar Hossain as author and follow the terms of the chosen license. If you use this work outside of the Wikimedia projects, I would very much like to get a note from you. Thanks!",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:The_jackfruit_is_holding_on_to_the_tree.jpg"
+  },
+  "cocos-nucifera": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Cocos_nucifera_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-187.jpg/960px-Cocos_nucifera_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-187.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Cocos_nucifera_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-187.jpg"
+  },
+  "musa-acuminata": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Musa_acuminata_in_india01.jpg/960px-Musa_acuminata_in_india01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Miya.m",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Musa_acuminata_in_india01.jpg"
+  },
+  "bambusa-vulgaris": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Golden_Bamboo%28Bambusa_vulgaris%29_in_Hong_Kong.jpg/960px-Golden_Bamboo%28Bambusa_vulgaris%29_in_Hong_Kong.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Earth100",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Golden_Bamboo(Bambusa_vulgaris)_in_Hong_Kong.jpg"
+  },
+  "hibiscus-rosa-sinensis": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Hibiscus_Brilliant.jpg/960px-Hibiscus_Brilliant.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Andy / Andrew Fogg from near Cambridge, UK",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hibiscus_Brilliant.jpg"
+  },
+  "plumeria-rubra": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Champa_tree_with_pink_flowers_in_Islamabad%2C_Pakistan.jpg/960px-Champa_tree_with_pink_flowers_in_Islamabad%2C_Pakistan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Gul Kiyani",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Champa_tree_with_pink_flowers_in_Islamabad,_Pakistan.jpg"
+  },
+  "jasminum-sambac": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Arabian_jasmin%2C_Tunisia_2010.jpg/960px-Arabian_jasmin%2C_Tunisia_2010.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Habib M'henni",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Arabian_jasmin,_Tunisia_2010.jpg"
+  },
+  "ocimum-basilicum": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Ocimum_basilicum_8zz.jpg/960px-Ocimum_basilicum_8zz.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Photo by David J. Stang",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ocimum_basilicum_8zz.jpg"
+  },
+  "zingiber-officinale": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Koeh-146-no_text.jpg/960px-Koeh-146-no_text.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Koeh-146-no_text.jpg"
+  },
+  "kandelia-obovata": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Kandelia_obovata_at_Ting_Kok_mangrove.JPG/960px-Kandelia_obovata_at_Ting_Kok_mangrove.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "User:Itsmine",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kandelia_obovata_at_Ting_Kok_mangrove.JPG"
+  },
+  "quisqualis-indica": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Combretum_indicum_01.JPG/960px-Combretum_indicum_01.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "author": "Prenn",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Combretum_indicum_01.JPG"
   }
 }
