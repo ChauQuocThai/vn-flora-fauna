@@ -21,6 +21,7 @@ import {
   seedStaticSpeciesToFirestore,
 } from "@/lib/species-admin";
 import { IUCN, REGIONS, t, TAGS } from "@/lib/i18n";
+import { species as staticSpecies } from "@/data/species";
 import {
   CHARACTERISTICS,
   GROWTH_HABITAT,
@@ -288,7 +289,7 @@ NEXT_PUBLIC_ADMIN_EMAILS=your-email@gmail.com`}
             disabled={saving}
             className="rounded-lg border border-forest-300 bg-forest-50 px-3 py-1.5 text-xs font-semibold text-forest-800 hover:bg-forest-100 disabled:opacity-50"
           >
-            {vi ? "Import 62 loài mẫu" : "Seed 62 sample species"}
+            {vi ? `Import ${staticSpecies.length} loài mẫu` : `Seed ${staticSpecies.length} sample species`}
           </button>
           <button
             onClick={() => {
