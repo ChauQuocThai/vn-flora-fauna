@@ -27,7 +27,7 @@ export function SpeciesArt({ s, className = "", alt }: { s: Species; className?:
       }}
       aria-hidden
     >
-      <span className="text-[min(9rem,45%)] leading-none drop-shadow-lg select-none">{s.emoji}</span>
+      <span className="text-5xl leading-none drop-shadow-lg select-none sm:text-6xl">{s.emoji}</span>
     </div>
   );
 }

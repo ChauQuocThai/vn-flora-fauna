@@ -76,6 +76,21 @@ export function SpeciesExplorer({
 }) {
   const [f, setF] = useState<Filters>(initial);
   const set = <K extends keyof Filters>(k: K, v: Filters[K]) => setF((p) => ({ ...p, [k]: v }));
+  const setKingdom = (next: Kingdom | "") =>
+    setF((p) => {
+      const nextScope = all.filter((s) => !next || s.kingdom === next);
+      const validGroup = !p.group || nextScope.some((s) => s.group.en === p.group);
+      const validFamily = !p.family || nextScope.some((s) => s.family === p.family);
+      const isFauna = next === "fauna";
+      return {
+        ...p,
+        kingdom: next,
+        tags: isFauna ? p.tags.filter((tg) => COMMON_TAGS.includes(tg)) : p.tags,
+        group: validGroup ? p.group : "",
+        family: validFamily ? p.family : "",
+        ...(isFauna ? { topo: "", form: "", sun: "", water: "", rate: "", hab: "", char: "" } : {}),
+      };
+    });
 
   // Keep the URL shareable without triggering a server round-trip.
   useEffect(() => {
@@ -153,7 +168,7 @@ export function SpeciesExplorer({
           value={f.q}
           onChange={(e) => set("q", e.target.value)}
           placeholder={d.hero.placeholder}
-          className="w-full rounded-lg border border-stone-300 px-3 py-2 text-sm outline-none focus:border-forest-500 focus:ring-2 focus:ring-forest-100"
+          className="w-full rounded-lg border border-stone-300 px-3 py-2 text-[13px] outline-none focus:border-forest-500 focus:ring-2 focus:ring-forest-100"
         />
 
         <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-forest-200 text-sm font-medium">
@@ -162,7 +177,7 @@ export function SpeciesExplorer({
             return (
               <button
                 key={k}
-                onClick={() => set("kingdom", active ? "" : k)}
+                onClick={() => setKingdom(active ? "" : k)}
                 className={`py-2 transition ${active ? "bg-forest-600 text-white" : "text-forest-800 hover:bg-forest-50"}`}
               >
                 {d.kingdom[k]}
@@ -219,7 +234,7 @@ export function SpeciesExplorer({
           </div>
         ) : null}
 
-        <label className="text-sm">
+        <label className="block text-sm">
           <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-stone-500">{d.list.region}</span>
           <select
             value={f.region}
@@ -235,7 +250,7 @@ export function SpeciesExplorer({
           </select>
         </label>
 
-        <label className="text-sm">
+        <label className="block text-sm">
           <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-stone-500">{d.list.iucn}</span>
           <select
             value={f.iucn}
@@ -251,7 +266,7 @@ export function SpeciesExplorer({
           </select>
         </label>
 
-        <label className="text-sm">
+        <label className="block text-sm">
           <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-stone-500">{d.list.group}</span>
           <select value={f.group} onChange={(e) => set("group", e.target.value)} className="w-full rounded-lg border border-stone-300 px-2 py-2">
             <option value="">{d.list.anyGroup}</option>
@@ -261,7 +276,7 @@ export function SpeciesExplorer({
           </select>
         </label>
 
-        <label className="text-sm">
+        <label className="block text-sm">
           <span className="mb-1 block text-xs font-bold uppercase tracking-wider text-stone-500">{d.detail.family}</span>
           <select value={f.family} onChange={(e) => set("family", e.target.value)} className="w-full rounded-lg border border-stone-300 px-2 py-2">
             <option value="">{d.list.anyFamily}</option>
