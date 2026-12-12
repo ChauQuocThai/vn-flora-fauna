@@ -1,14 +1,11 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Anyone can read species data; only authenticated admins can write.
-    // Replace the email check below with your actual admin email(s).
+    // Anyone can read species data; only listed admin emails can write.
     match /species/{slug} {
       allow read: if true;
       allow write: if request.auth != null
-        && request.auth.token.email_verified == true;
-        // Recommended: restrict to specific admin emails:
-        // && request.auth.token.email in ['your-email@gmail.com'];
+        && request.auth.token.email in ['chauquocthai10@gmail.com', 'meocon52002@gmail.com'];
     }
   }
 }
