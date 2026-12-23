@@ -57,7 +57,28 @@ export async function getLiveSpecies(): Promise<Species[]> {
       if (!data.nextPageToken) break;
       pageToken = data.nextPageToken;
     }
-    return list.length ? list : staticSpecies;
+    if (!list.length) return staticSpecies;
+
+    // Merge Firestore live records on top of bundled staticSpecies:
+    // - Firestore edits always win for matching slugs (while preserving newly added landscape/gallery fields if absent in Firestore).
+    // - New bundled landscape plants not yet seeded into Firestore remain immediately available.
+    const staticBySlug = new Map(staticSpecies.map((s) => [s.slug, s]));
+    const mergedBySlug = new Map<string, Species>(staticBySlug);
+    for (const live of list) {
+      const base = staticBySlug.get(live.slug);
+      mergedBySlug.set(
+        live.slug,
+        base
+          ? {
+              ...base,
+              ...live,
+              landscape: live.landscape ?? base.landscape,
+              gallery: live.gallery ?? base.gallery,
+            }
+          : live,
+      );
+    }
+    return Array.from(mergedBySlug.values());
   } catch {
     return staticSpecies;
   }
