@@ -12,6 +12,14 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async rewrites() {
+    return [
+      {
+        source: "/tvcq-img/:path*",
+        destination: "https://thuviencanhquan.vn/:path*",
+      },
+    ];
+  },
 };
 
 export default nextConfig;

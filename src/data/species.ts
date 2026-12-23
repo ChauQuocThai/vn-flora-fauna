@@ -2,6 +2,7 @@ import type { Species } from "@/lib/types";
 import { moreSpecies } from "./species-more";
 import { speciesBatch3 } from "./species-100";
 import { FLORA_TRAITS } from "./flora-traits";
+import { loadTvcqSpecies } from "./tvcq-loader";
 
 /**
  * DỮ LIỆU MẪU (sample data) — được biên soạn ngắn gọn cho mục đích demo.
@@ -916,9 +917,41 @@ const rawSpecies: Species[] = [
   },
 ];
 
-export const species: Species[] = rawSpecies.map((s) =>
+export const coreSpecies: Species[] = rawSpecies.map((s) =>
   !s.traits && FLORA_TRAITS[s.slug] ? { ...s, traits: FLORA_TRAITS[s.slug] } : s,
 );
+
+const tvcqSpecies = loadTvcqSpecies();
+
+/**
+ * Merge curated vn-flora-fauna core species with 996 thuviencanhquan.vn landscape plants.
+ * When a scientificName matches an existing core flora species, enrich the core species with
+ * landscape metadata + multi-angle gallery while avoiding duplicate entries.
+ */
+const sciToTvcq = new Map<string, Species>();
+const usedTvcqSlugs = new Set<string>();
+for (const p of tvcqSpecies) {
+  const key = p.scientificName.trim().toLowerCase();
+  if (key && !sciToTvcq.has(key)) sciToTvcq.set(key, p);
+}
+
+const enrichedCore: Species[] = coreSpecies.map((s) => {
+  if (s.kingdom !== "flora") return s;
+  const match = sciToTvcq.get(s.scientificName.trim().toLowerCase());
+  if (!match) return s;
+  usedTvcqSlugs.add(match.slug);
+  return {
+    ...s,
+    landscape: s.landscape ?? match.landscape,
+    gallery: s.gallery ?? match.gallery,
+    photo: s.photo ?? match.photo,
+  };
+});
+
+const existingSlugs = new Set(enrichedCore.map((s) => s.slug));
+const extraTvcq = tvcqSpecies.filter((p) => !usedTvcqSlugs.has(p.slug) && !existingSlugs.has(p.slug));
+
+export const species: Species[] = [...enrichedCore, ...extraTvcq];
 
 export function getSpecies(slug: string) {
   return species.find((s) => s.slug === slug);

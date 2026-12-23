@@ -51,14 +51,22 @@ export const IUCN: Record<IucnStatus, L & { color: string }> = {
 };
 
 const vi = {
-  siteName: "Động Thực Vật Việt Nam",
-  siteTagline: "Cổng tra cứu hệ động thực vật Việt Nam",
-  nav: { home: "Trang chủ", species: "Tra cứu loài", compare: "So sánh", about: "Giới thiệu", admin: "Quản trị" },
-  compare: { title: "So sánh loài", intro: "Chọn hai loài để đối chiếu đặc điểm nhận dạng, sinh cảnh và tình trạng bảo tồn.", choose: "Chọn loài…", go: "So sánh" },
+  siteName: "Thư Viện Cảnh Quan & Thực Vật VN",
+  siteTagline: "Cổng tra cứu cây xanh cảnh quan, ký hiệu CAD/Revit & chi tiết cấu tạo điển hình cho KTS",
+  nav: {
+    home: "Trang chủ",
+    species: "Cây xanh",
+    details: "Chi tiết CAD",
+    palette: "Phối cây",
+    compare: "So sánh",
+    about: "Giới thiệu",
+    admin: "Quản trị",
+  },
+  compare: { title: "So sánh loài", intro: "Chọn hai loài để đối chiếu kích thước tán, nhu cầu ánh sáng, khả năng chịu hạn/mặn và đặc điểm nhận dạng.", choose: "Chọn loài…", go: "So sánh" },
   hero: {
-    title: "Khám phá đa dạng sinh học Việt Nam",
-    subtitle: "Tra cứu thông tin về các loài thực vật và động vật bản địa, đặc hữu, quý hiếm và ngoại lai trên khắp Việt Nam.",
-    placeholder: "Nhập tên tiếng Việt, tên khoa học…",
+    title: "Thư viện Cây xanh & Kỹ thuật Cảnh quan Việt Nam",
+    subtitle: "Tra cứu hơn 1.000 loài cây cảnh quan với ảnh thực tế nhiều góc độ, ký hiệu mặt bằng CAD/DXF, 32 chi tiết cấu tạo TCVN và công cụ lập bảng phối cây dự án.",
+    placeholder: "Nhập tên cây, tên khoa học, mã cây (VD: MVA, Bàng Đài Loan)…",
     search: "Tìm kiếm",
   },
   kingdom: { all: "Tất cả", flora: "Thực vật", fauna: "Động vật" },
@@ -131,14 +139,22 @@ const vi = {
 export type Dict = typeof vi;
 
 const en: Dict = {
-  siteName: "Vietnam Flora & Fauna",
-  siteTagline: "A reference portal for Vietnam's plants and animals",
-  nav: { home: "Home", species: "Species", compare: "Compare", about: "About", admin: "Admin" },
-  compare: { title: "Compare species", intro: "Pick two species to compare identification, habitat and conservation status side by side.", choose: "Choose a species…", go: "Compare" },
+  siteName: "Vietnam Landscape & Flora Library",
+  siteTagline: "Landscape plant catalog, 2D CAD/DXF symbols & typical construction details for architects",
+  nav: {
+    home: "Home",
+    species: "Plants",
+    details: "CAD Details",
+    palette: "Palette",
+    compare: "Compare",
+    about: "About",
+    admin: "Admin",
+  },
+  compare: { title: "Compare species", intro: "Pick two species to compare canopy size, light/water needs, tolerances and identification side by side.", choose: "Choose a species…", go: "Compare" },
   hero: {
-    title: "Discover Vietnam's biodiversity",
-    subtitle: "Look up native, endemic, threatened and invasive plants and animals found across Vietnam.",
-    placeholder: "Search by common or scientific name…",
+    title: "Vietnam Landscape Plant & Technical Library",
+    subtitle: "Explore 1,000+ landscape plants with multi-angle photography, AutoCAD DXF/SVG symbols, 32 TCVN construction details and a project planting palette designer.",
+    placeholder: "Search by common name, scientific name, code (e.g. MVA)…",
     search: "Search",
   },
   kingdom: { all: "All", flora: "Plants", fauna: "Animals" },

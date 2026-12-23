@@ -51,6 +51,10 @@ async function Results({
     rate: one(sp.rate) as Filters["rate"],
     hab: one(sp.hab) as Filters["hab"],
     char: one(sp.char) as Filters["char"],
+    mainCat: one(sp.mainCat),
+    flowerColor: one(sp.flowerColor),
+    heightRange: one(sp.heightRange),
+    country: one(sp.country),
     sort: (["name", "sci", "new"].includes(one(sp.sort)) ? one(sp.sort) : "name") as Filters["sort"],
   };
   const species = await getLiveSpecies();

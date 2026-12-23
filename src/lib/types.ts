@@ -41,6 +41,44 @@ export type TagId =
   | "water-loving"
   | "drought-tolerant";
 
+export type GalleryImage = {
+  url: string;
+  caption?: string;
+  type?: "MAIN" | "NORMAL";
+  tags?: string[];
+  source?: string;
+};
+
+export type LandscapeMeta = {
+  /** Short 3-char landscape drawing symbol code, e.g. MVA, MCA, COE */
+  code?: string;
+  /** Landscape canopy stratum (thuviencanhquan.vn 9 groups) */
+  mainCategory?: string;
+  subCategory?: string;
+  flowerColor?: string;
+  leafColor?: string;
+  lightCondition?: string;
+  waterNeed?: string;
+  growthRateLabel?: string;
+  plantSafety?: string;
+  heightMinMm?: number;
+  heightMaxMm?: number;
+  spreadMinMm?: number;
+  spreadMaxMm?: number;
+  sourceCountries?: string;
+  origin?: string;
+  commonUses?: string;
+  primaryDesignRole?: string;
+  collectionSource?: string;
+  d5Name?: string;
+  soilRequirements?: string;
+  droughtTolerance?: string;
+  saltTolerance?: string;
+  windTolerance?: string;
+  pollutionTolerance?: string;
+  viewCount?: number;
+};
+
 export type Species = {
   slug: string;
   kingdom: Kingdom;
@@ -57,7 +95,9 @@ export type Species = {
   emoji: string;
   hue: number;
   photo?: { url: string; author: string; license: string; page?: string };
+  gallery?: GalleryImage[];
   traits?: PlantTraits;
+  landscape?: LandscapeMeta;
   summary: L;
   identification: L;
   habitat: L;

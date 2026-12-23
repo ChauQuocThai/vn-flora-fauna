@@ -34,12 +34,15 @@ export async function deleteSpeciesDoc(slug: string): Promise<void> {
 export async function seedStaticSpeciesToFirestore(): Promise<number> {
   const db = getFirestoreDb();
   if (!db) throw new Error("Firebase is not configured.");
-  const batch = writeBatch(db);
-  for (const s of staticSpecies) {
-    const photo = s.photo ?? getPhoto(s.slug);
-    const payload: Species = photo ? { ...s, photo } : s;
-    batch.set(doc(db, COLLECTION, s.slug), stripUndefined(payload));
+  const CHUNK_SIZE = 400;
+  for (let i = 0; i < staticSpecies.length; i += CHUNK_SIZE) {
+    const batch = writeBatch(db);
+    for (const s of staticSpecies.slice(i, i + CHUNK_SIZE)) {
+      const photo = s.photo ?? getPhoto(s.slug);
+      const payload: Species = photo ? { ...s, photo } : s;
+      batch.set(doc(db, COLLECTION, s.slug), stripUndefined(payload));
+    }
+    await batch.commit();
   }
-  await batch.commit();
   return staticSpecies.length;
 }

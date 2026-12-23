@@ -12,6 +12,9 @@ export function Footer({ lang, d }: { lang: Locale; d: Dict }) {
         </div>
         <div className="flex flex-col gap-2 text-sm">
           <Link href={`/${lang}/species`} className="hover:text-white">{d.nav.species}</Link>
+          <Link href={`/${lang}/details`} className="hover:text-white">{d.nav.details}</Link>
+          <Link href={`/${lang}/palette`} className="hover:text-white">{d.nav.palette}</Link>
+          <Link href={`/${lang}/compare`} className="hover:text-white">{d.nav.compare}</Link>
           <Link href={`/${lang}/about`} className="hover:text-white">{d.nav.about}</Link>
         </div>
         <p className="text-sm text-forest-200">{d.about.hotline}</p>

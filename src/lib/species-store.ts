@@ -38,14 +38,25 @@ export async function getLiveSpecies(): Promise<Species[]> {
   const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
   if (!projectId) return staticSpecies;
   try {
-    const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/${COLLECTION}?pageSize=500`;
-    const res = await fetch(url, { next: { revalidate: 30 } });
-    if (!res.ok) return staticSpecies;
-    const data = (await res.json()) as { documents?: Array<{ fields?: Record<string, FsValue> }> };
-    if (!data.documents?.length) return staticSpecies;
-    const list = data.documents
-      .map((d) => decodeFsValue({ mapValue: { fields: d.fields ?? {} } }) as Species)
-      .filter((s) => Boolean(s?.slug && s?.scientificName));
+    const baseUrl = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/${COLLECTION}`;
+    const list: Species[] = [];
+    let pageToken: string | undefined;
+    for (let page = 0; page < 10; page++) {
+      const qs = new URLSearchParams({ pageSize: "300" });
+      if (pageToken) qs.set("pageToken", pageToken);
+      const res = await fetch(`${baseUrl}?${qs.toString()}`, { next: { revalidate: 30 } });
+      if (!res.ok) return list.length ? list : staticSpecies;
+      const data = (await res.json()) as {
+        documents?: Array<{ fields?: Record<string, FsValue> }>;
+        nextPageToken?: string;
+      };
+      for (const doc of data.documents ?? []) {
+        const s = decodeFsValue({ mapValue: { fields: doc.fields ?? {} } }) as Species;
+        if (s?.slug && s?.scientificName) list.push(s);
+      }
+      if (!data.nextPageToken) break;
+      pageToken = data.nextPageToken;
+    }
     return list.length ? list : staticSpecies;
   } catch {
     return staticSpecies;

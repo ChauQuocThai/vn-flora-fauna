@@ -42,8 +42,19 @@ async function CompareView({
   const both = a && b ? [a, b] : null;
   const sorted = [...species].sort((x, y) => t(x.name, lang).localeCompare(t(y.name, lang), lang));
 
+  const fmtMm = (minMm?: number, maxMm?: number) => {
+    if (!minMm && !maxMm) return "—";
+    const f = (mm: number) => (mm >= 1000 ? `${+(mm / 1000).toFixed(1)} m` : `${Math.round(mm)} mm`);
+    if (minMm && maxMm && minMm !== maxMm) return `${f(minMm)} – ${f(maxMm)}`;
+    return f(maxMm || minMm || 0);
+  };
+
   const rows = both
     ? [
+        { label: lang === "vi" ? "Mã cây / Tầng tán" : "Code / Stratum", cell: (s: typeof a) => [s!.landscape?.code, s!.landscape?.mainCategory || t(s!.group, lang)].filter(Boolean).join(" · ") },
+        { label: lang === "vi" ? "Chiều cao thiết kế" : "Mature height", cell: (s: typeof a) => fmtMm(s!.landscape?.heightMinMm, s!.landscape?.heightMaxMm) },
+        { label: lang === "vi" ? "Đường kính tán" : "Canopy spread", cell: (s: typeof a) => fmtMm(s!.landscape?.spreadMinMm, s!.landscape?.spreadMaxMm) },
+        { label: lang === "vi" ? "Ánh sáng / Màu hoa" : "Light / Flower", cell: (s: typeof a) => [s!.landscape?.lightCondition, s!.landscape?.flowerColor].filter(Boolean).join(" · ") || "—" },
         { label: d.detail.family, cell: (s: typeof a) => s!.family },
         { label: d.detail.group, cell: (s: typeof a) => t(s!.group, lang) },
         {
